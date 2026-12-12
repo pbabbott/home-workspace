@@ -17,7 +17,7 @@ current state live in **`home-playbooks/docs/HOSTS.md` – read before answering
 - Proxmox: `hogwarts` (primary, gen3), `chimaera` (reinstalled 2026-11-10; gen2 VMs destroyed; gen3 controller-3 + worker-3)
 - `room_of_requirement` (Asustor NAS: Redis, Postgres, NFS, media), `bananapi` (Pi-hole DNS, Tailscale),
   `dumbledore` (Raspberry Pi 4, ARM/quorum node, offline), `elder_wand` (Windows gaming PC),
-  `marauders_map` (dev VM), `eero` (router)
+  `marauders_map` (dev VM), `honey_dukes` (desktop PC, Linux Mint; suspends when idle), `eero` (router)
 - `home_assistant` (192.168.4.37:8123): not Ansible-managed; proxied publicly via k8s `home-assistant` ns
 - `tf-*-k3s-*`: gen3 k3s VMs; "controller1"/"worker3" mean these
 - HAProxy LXCs: `.29` gen3 = public + LAN ingress since 2026-11-09; `.28` gen2 stopped 2026-11-09, awaiting removal

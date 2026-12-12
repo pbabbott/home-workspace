@@ -112,7 +112,7 @@ Pi-hole API (v5, `http://192.168.4.144:8081/admin/api.php?customdns&action=get&a
 - Node/containerd resolve via the node resolver, not CoreDNS - fix node `resolved` config for image-pull DNS issues.
 
 ## Hosts
-`bananapi` 192.168.4.144 (Pi-hole, Tailscale; `ssh pi@`), HAProxy LXC 192.168.6.29 (`root@`; old `.28` stopped), `chimaera` 192.168.4.192 / `hogwarts` 192.168.4.196 (Proxmox, `root@`), `room_of_requirement` NAS 192.168.4.124, `marauders_map` 192.168.5.91 (`firebolt@`), gen2 prod nodes 192.168.6.24-27 and non-prod 31-34 (both powered off), gen3 192.168.6.41-46 (`firebolt@`). Full list: `home-playbooks/docs/HOSTS.md`. Ansible runs from `home-playbooks/` with `-e @./vault.yml`.
+`bananapi` 192.168.4.144 (Pi-hole, Tailscale; `ssh pi@`), HAProxy LXC 192.168.6.29 (`root@`; old `.28` stopped), `chimaera` 192.168.4.192 / `hogwarts` 192.168.4.196 (Proxmox, `root@`), `room_of_requirement` NAS 192.168.4.124, `marauders_map` 192.168.5.91 (`firebolt@`), `honey_dukes` 192.168.4.65 (`pbabbott@`; Linux Mint desktop), gen2 prod nodes 192.168.6.24-27 and non-prod 31-34 (both powered off), gen3 192.168.6.41-46 (`firebolt@`). Full list: `home-playbooks/docs/HOSTS.md`. Ansible runs from `home-playbooks/` with `-e @./vault.yml`.
 
 ## Read first (then verify against manifests)
 - `home-kubernetes/docs/ai-reference/{httproute-dns,external-dns-pihole,pihole-api,infra}.md`, `home-kubernetes/CLAUDE.md`
