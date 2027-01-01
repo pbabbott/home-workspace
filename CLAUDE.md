@@ -37,7 +37,7 @@ Layout: `clusters/prod-gen3/` (Flux entry points), `crds/`, `infra/` and `apps/`
 - Apps by name: `ci-registry/` (arc CI runners, harbor, harbor-cleanup: irreversible tag deletion, read `home-kubernetes/docs/ai-reference/harbor-cleanup.md` before touching it), `public-sites/` (blog, home-hud, umami, fui-components, diagram-maker),
   `media/` (sonarr, radarr, prowlarr, qbittorrent, plex), `host-proxies/` (routes in front of `asustor`, `haproxy`, `home-assistant`, `proxmox`),
   `dev-ai/` (coder, openclaw, mcp-grafana), `platform/` (dashy, flux-gitops, podinfo)
-- Service checks: `infra/` blackbox-exporter probes; each service keeps its own `<service>-probe.yaml`
+- Service checks: `infra/` blackbox-exporter probes; each service keeps its own `<service>-probe.yaml`; UI-registered services use a `ScrapeConfig` beside homelab-api
 - Infra: istio (ingress; Gateways `istio-ingress` = `*.local.abbottland.io`, `istio-ingress-public` = `*.abbottland.io`), external-dns (Cloudflare public, Pi-hole internal; never hand-create records),
   cert-manager, longhorn (app data) + `nas-storage` (NFS on `room_of_requirement`), 1Password operator (secrets), kube-prometheus-stack (Grafana)
 - Agents (in `home-kubernetes/.claude/agents/`): `flux-recover`, `istio-debug`, `longhorn-ops`, `secrets-ops`, `arc-debug`, `media-debug`; add an app with the `flux-app-add` skill
