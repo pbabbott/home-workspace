@@ -37,6 +37,7 @@ Layout: `clusters/prod-gen3/` (Flux entry points), `crds/`, `infra/` and `apps/`
 - Apps by name: `ci-registry/` (arc CI runners, harbor, harbor-cleanup: irreversible tag deletion, read `home-kubernetes/docs/ai-reference/harbor-cleanup.md` before touching it), `public-sites/` (blog, home-hud, umami, fui-components, diagram-maker),
   `media/` (sonarr, radarr, prowlarr, qbittorrent, plex), `host-proxies/` (routes in front of `asustor`, `haproxy`, `home-assistant`, `proxmox`),
   `dev-ai/` (coder, openclaw, mcp-grafana), `platform/` (dashy, flux-gitops, podinfo)
+- Service checks: `infra/` blackbox-exporter probes; each service keeps its own `<service>-probe.yaml`; UI-registered services use a `ScrapeConfig` beside homelab-api
 - Infra: istio (ingress; Gateways `istio-ingress` = `*.local.abbottland.io`, `istio-ingress-public` = `*.abbottland.io`), external-dns (Cloudflare public, Pi-hole internal; never hand-create records),
   cert-manager, longhorn (app data) + `nas-storage` (NFS on `room_of_requirement`), 1Password operator (secrets), kube-prometheus-stack (Grafana)
 - Agents (in `home-kubernetes/.claude/agents/`): `flux-recover`, `istio-debug`, `longhorn-ops`, `secrets-ops`, `arc-debug`, `media-debug`; add an app with the `flux-app-add` skill
@@ -48,7 +49,7 @@ TypeScript monorepo (pnpm workspaces + Turborepo): the apps that `home-kubernete
 **Read `home-web-apps/CLAUDE.md` before changing anything: it holds the app/package index, dev guides (`docs/dev-guide-*.md`, `docs/test-guide-*.md`).**
 
 - `apps/` by name: `blog`, `diagram-maker`, `home-hud` (Next.js frontends, public via `public-sites/` in k8s); `gluetun-sync` (qBittorrent port sync for the `media` VPN),
-  `pi-led-api`, `video-api` + `video-worker`, `budget-api` + `budget-worker` (budget feature: YNAB raw ingestion into Postgres via `budget-db`, shown in `home-hud` under `/budget`), `homelab-api` (Exodus Windows-to-NAS migration, Postgres on `room_of_requirement`), `backup-worker`, `harbor-cleanup`
+  `pi-led-api`, `video-api` + `video-worker`, `budget-api` + `budget-worker` (budget feature: YNAB raw ingestion into Postgres via `budget-db`, shown in `home-hud` under `/budget`), `homelab-api` (backs `home-hud` `/infra`, including `/infra/services` service status, and the Exodus Windows-to-NAS migration; Postgres on `room_of_requirement`), `backup-worker`, `harbor-cleanup`
 - `packages/`: shared libs (`express`, `yaml-config`, `logger`, `next-middleware`, `fui-components` React lib + Storybook, `fui-icons`), DB layers (`homelab-db`, `video-db`, `budget-db`, Drizzle),
   `source-access` (SMB driver), configs (`eslint-config`, `jest-presets`, `typescript-config`), `abctl` (CLI for Docker builds/secrets), base images `node-22-alpine`/`node-22-dev`
 - CI: `.github/workflows/ci.yml` runs on PRs to `main` on self-hosted `prod-gen3-amd64-runner` pods (the `arc` workload in k8s): lint, format, build, docker-build (`sha-<sha7>` images), unit/integration/smoke/UI tests, Trivy scan, then `deploy-blog-preview`.
